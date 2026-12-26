@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SA Infra | Projects</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+            background: white;
+        }
+
+        /* NAVBAR */
+
+        header {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b49a65;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(10, 25, 40, .82),
+                    rgba(10, 25, 40, .65)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero small {
+            color: #d1b477;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 55px);
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #eee;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* COMMON */
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        /* PROJECT SECTION */
+
+        .projects {
+            padding: 80px 8%;
+            background: #f6f5f1;
+        }
+
+        /* FILTER BUTTONS */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            border: 1px solid #d7d2c7;
+            background: white;
+            color: #142a40;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #142a40;
+            color: white;
+            border-color: #142a40;
+        }
+
+        /* PROJECT GRID */
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #00000010;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card.hide {
+            display: none;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info span {
+            color: #a18450;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .project-info h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #142a40;
+            margin: 12px 0;
+        }
+
+        .project-info p {
+            font-size: 14px;
+            color: #737d84;
+            line-height: 1.8;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 0;
+            border: none;
+            background: none;
+            color: #a18450;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            color: #142a40;
+        }
+
+        /* PROJECT MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, .85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 30px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            margin: 12px 0;
+        }
+
+        .modal-content p {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            border: none;
+            background: white;
+            color: #142a40;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: #142a40;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d5dce0;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #b49a65;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #142a40;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 8%;
+            text-align: center;
+            background: #0c1b28;
+            color: white;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            color: #aeb8bb;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .project-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                gap: 13px;
+            }
+
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .projects {
+                padding: 55px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+
+            <a href="/home.html">Home</a>
+
+            <a href="/about us.html">About Us</a>
+
+            <a href="/projects.html" class="active">Projects</a>
+
+            <a href="/gallery.html">Gallery</a>
+
+            <a href="/news.html">News</a>
+
+            <a href="/careers.html">Careers</a>
+
+            <a href="/testimonals.html">Testimonials</a>
+
+            <a href="/contact.html">Contact Us</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <small>SA INFRA | OUR PORTFOLIO</small>
+
+            <h1>Our Projects</h1>
+
+            <p>
+                Explore our residential and commercial
+                developments. Every project reflects our
+                focus on quality, thoughtful planning and design.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section class="projects">
+
+        <div class="section-title">
+
+            <span class="heading">OUR WORK</span>
+
+            <h2>Explore Our Projects</h2>
+
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Projects
+            </button>
+
+            <button class="filter-btn" data-filter="residential">
+                Residential
+            </button>
+
+            <button class="filter-btn" data-filter="commercial">
+                Commercial
+            </button>
+
+            <button class="filter-btn" data-filter="interior">
+                Interiors
+            </button>
+
+            <button class="filter-btn" data-filter="construction">
+                Construction
+            </button>
+
+        </div>
+
+
+        <!-- PROJECT CARDS -->
+
+        <div class="project-container">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card" data-category="residential">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Luxury residential property"
+                >
+
+                <div class="project-info">
+
+                    <span>RESIDENTIAL</span>
+
+                    <h3>SA Luxury Residency</h3>
+
+                    <p>
+                        Thoughtfully designed residential
+                        spaces with modern architecture.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="SA Luxury Residency"
+                        data-category="RESIDENTIAL"
+                        data-image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                        data-description="A residential project concept focused on modern architecture, thoughtful layouts and comfortable living spaces.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card" data-category="commercial">
+
+                <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+                    alt="Commercial business building"
+                >
+
+                <div class="project-info">
+
+                    <span>COMMERCIAL</span>
+
+                    <h3>SA Business Park</h3>
+
+                    <p>
+                        Modern commercial spaces designed
+                        for business growth.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="SA Business Park"
+                        data-category="COMMERCIAL"
+                        data-image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+                        data-description="A commercial development concept featuring contemporary building design and functional business spaces.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card" data-category="residential">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Green Valley house"
+                >
+
+                <div class="project-info">
+
+                    <span>RESIDENTIAL</span>
+
+                    <h3>Green Valley</h3>
+
+                    <p>
+                        A welcoming residential concept
+                        connected to its surroundings.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="Green Valley"
+                        data-category="RESIDENTIAL"
+                        data-image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                        data-description="A residential concept emphasizing natural surroundings, attractive architecture and comfortable living.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="project-card" data-category="interior">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern interior design"
+                >
+
+                <div class="project-info">
+
+                    <span>INTERIORS</span>
+
+                    <h3>Modern Interior Design</h3>
+
+                    <p>
+                        Elegant interiors with thoughtful
+                        layouts and comfortable spaces.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="Modern Interior Design"
+                        data-category="INTERIORS"
+                        data-image="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                        data-description="An interior design concept featuring modern layouts, practical furniture arrangements and elegant finishes.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 5 -->
+
+            <div class="project-card" data-category="construction">
+
+                <img
+                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85"
+                    alt="Construction site development"
+                >
+
+                <div class="project-info">
+
+                    <span>CONSTRUCTION</span>
+
+                    <h3>Construction Development</h3>
+
+                    <p>
+                        A look at construction activities,
+                        planning and development work.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="Construction Development"
+                        data-category="CONSTRUCTION"
+                        data-image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85"
+                        data-description="A construction showcase highlighting site activities, project planning and development processes.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 6 -->
+
+            <div class="project-card" data-category="commercial">
+
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                    alt="Commercial office interior"
+                >
+
+                <div class="project-info">
+
+                    <span>COMMERCIAL</span>
+
+                    <h3>Professional Workspaces</h3>
+
+                    <p>
+                        Functional and contemporary office
+                        environments designed for work.
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        data-title="Professional Workspaces"
+                        data-category="COMMERCIAL"
+                        data-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                        data-description="A commercial workspace concept focusing on practical layouts and contemporary office environments.">
+                        View Project →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT DETAILS POPUP -->
+
+    <div class="modal" id="projectModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeModal">
+                &times;
+            </button>
+
+            <img id="modalImage" src="" alt="Project preview">
+
+            <span class="heading" id="modalCategory"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <a href="contact.html" class="btn">
+                Enquire About This Project →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT CTA -->
+
+    <section class="cta">
+
+        <h2>Have a Project in Mind?</h2>
+
+        <p>
+            Let's discuss your ideas and create something
+            meaningful together.
+        </p>
+
+        <a href="contact.html" class="btn">
+            Contact Us →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SA INFRA</h2>
+
+        <p>Real Estate | Construction | Development</p>
+
+        <p>© 2026 SA Infra. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // PROJECT FILTER
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const projectCards =
+            document.querySelectorAll(".project-card");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const category = button.dataset.filter;
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                projectCards.forEach(card => {
+
+                    const show =
+                        category === "all" ||
+                        card.dataset.category === category;
+
+                    card.classList.toggle("hide", !show);
+
+                });
+
+            });
+
+        });
+
+
+        // PROJECT DETAILS POPUP
+
+        const modal =
+            document.getElementById("projectModal");
+
+        const modalImage =
+            document.getElementById("modalImage");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const modalCategory =
+            document.getElementById("modalCategory");
+
+        const modalDescription =
+            document.getElementById("modalDescription");
+
+
+        document.querySelectorAll(".view-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                modalImage.src = button.dataset.image;
+
+                modalTitle.textContent = button.dataset.title;
+
+                modalCategory.textContent = button.dataset.category;
+
+                modalDescription.textContent =
+                    button.dataset.description;
+
+                modal.classList.add("show");
+
+            });
+
+        });
+
+
+        // CLOSE POPUP
+
+        function closeModal() {
+            modal.classList.remove("show");
+        }
+
+        document.getElementById("closeModal")
+            .addEventListener("click", closeModal);
+
+
+        modal.addEventListener("click", event => {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        });
+
+
+        // ESCAPE KEY
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

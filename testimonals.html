@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SA Infra | Testimonials</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+        }
+
+        /* NAVBAR */
+
+        header {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b49a65;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(10, 25, 40, .82),
+                    rgba(10, 25, 40, .65)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero small {
+            color: #d1b477;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 55px);
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #eee;
+            line-height: 1.8;
+        }
+
+        /* COMMON */
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        /* TESTIMONIALS */
+
+        .testimonials {
+            padding: 80px 8%;
+            background: #f6f5f1;
+        }
+
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 5px 20px #00000010;
+            border-bottom: 3px solid #b49a65;
+            transition: .3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .stars {
+            color: #c19c50;
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.9;
+            min-height: 115px;
+        }
+
+        .customer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .customer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #142a40;
+            color: #d1b477;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .customer h3 {
+            color: #142a40;
+            font-family: Georgia, serif;
+            font-size: 17px;
+        }
+
+        .customer span {
+            display: block;
+            margin-top: 5px;
+            color: #a18450;
+            font-size: 11px;
+        }
+
+        /* REVIEW CTA */
+
+        .review {
+            padding: 75px 20px;
+            text-align: center;
+            background: #142a40;
+            color: white;
+        }
+
+        .review h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .review p {
+            color: #d5dce0;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #b49a65;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #142a40;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 8%;
+            background: #0c1b28;
+            color: white;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            color: #aeb8bb;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .testimonial-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                gap: 13px;
+            }
+
+            .testimonial-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+            <a href="/home.html">Home</a>
+            <a href="/about us.html">About Us</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/gallery.html">Gallery</a>
+            <a href="/news.html">News</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/testimonals.html" class="active">Testimonials</a>
+            <a href="/contact.html">Contact Us</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <small>WHAT OUR CUSTOMERS SAY</small>
+
+            <h1>Client Testimonials</h1>
+
+            <p>
+                Our customers inspire us to build better.
+                Discover the experiences and feedback
+                that reflect our commitment to quality and trust.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TESTIMONIAL SECTION -->
+
+    <section class="testimonials">
+
+        <div class="section-title">
+
+            <span class="heading">CUSTOMER EXPERIENCES</span>
+
+            <h2>What People Say About Us</h2>
+
+        </div>
+
+
+        <div class="testimonial-container">
+
+
+            <!-- REVIEW 1 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "The team showed great attention to planning
+                    and design. I appreciate their professional
+                    approach and communication."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">R</div>
+
+                    <div>
+                        <h3>Rahul Patil</h3>
+                        <span>Residential Client</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW 2 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "I liked the thoughtful design and the
+                    overall approach to the project.
+                    The experience was positive."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">A</div>
+
+                    <div>
+                        <h3>Amol Deshmukh</h3>
+                        <span>Property Client</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW 3 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "A professional team with a clear focus
+                    on customer requirements and quality.
+                    Their approach made the experience pleasant."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">S</div>
+
+                    <div>
+                        <h3>Sneha Kulkarni</h3>
+                        <span>Residential Client</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW 4 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "The project planning and design
+                    were impressive. I appreciate the
+                    team's dedication and commitment."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">V</div>
+
+                    <div>
+                        <h3>Vijay Shinde</h3>
+                        <span>Commercial Client</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW 5 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "Their customer-focused approach and
+                    attention to detail made the project
+                    experience comfortable."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">P</div>
+
+                    <div>
+                        <h3>Priya Jadhav</h3>
+                        <span>Property Client</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW 6 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p class="quote">
+                    "I value the team's commitment to
+                    quality and thoughtful development.
+                    Looking forward to more projects."
+                </p>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">M</div>
+
+                    <div>
+                        <h3>Mahesh Pawar</h3>
+                        <span>Customer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REVIEW CTA -->
+
+    <section class="review">
+
+        <h2>Your Feedback Matters</h2>
+
+        <p>
+            Have you worked with SA Infra?
+            We would love to hear about your experience.
+        </p>
+
+        <a href="contact.html" class="btn">
+            Share Your Experience →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SA INFRA</h2>
+
+        <p>Real Estate | Construction | Development</p>
+
+        <p>© 2026 SA Infra. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

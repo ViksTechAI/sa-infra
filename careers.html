@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SA Infra | Careers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+        }
+
+        /* NAVBAR */
+
+        header {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b49a65;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(10, 25, 40, .82),
+                    rgba(10, 25, 40, .65)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero small {
+            color: #d1b477;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 55px);
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #eee;
+        }
+
+        /* COMMON */
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            color: #142a40;
+            margin-top: 12px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .intro p {
+            max-width: 800px;
+            margin: 15px auto 0;
+            color: #737d84;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* WHY JOIN US */
+
+        .benefits {
+            padding: 75px 8%;
+            background: #f6f5f1;
+        }
+
+        .benefit-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-bottom: 3px solid #b49a65;
+        }
+
+        .benefit-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            color: #142a40;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* JOB OPENINGS */
+
+        .jobs {
+            padding: 80px 8%;
+        }
+
+        .job-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .job-card {
+            padding: 30px;
+            border: 1px solid #e5e2dc;
+            background: white;
+            transition: .3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px #00000010;
+        }
+
+        .job-category {
+            display: inline-block;
+            background: #f6f1e6;
+            color: #a18450;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .job-card h3 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 24px;
+            margin: 18px 0 12px;
+        }
+
+        .job-card p {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .job-details {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #737d84;
+            font-size: 12px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 13px 22px;
+            background: #142a40;
+            color: white;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .apply-btn:hover {
+            background: #b49a65;
+        }
+
+        /* APPLICATION FORM */
+
+        .application {
+            padding: 80px 8%;
+            background: #f6f5f1;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 5px 25px #00000010;
+        }
+
+        .form-container h3 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #263746;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #b49a65;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #fafafa;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #b49a65;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .submit-btn:hover {
+            background: #142a40;
+        }
+
+        #formMessage {
+            display: none;
+            padding: 15px;
+            margin-top: 20px;
+            background: #f6f5f1;
+            color: #142a40;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* CTA */
+
+        .cta {
+            text-align: center;
+            padding: 65px 20px;
+            background: #142a40;
+            color: white;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d5dce0;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 8%;
+            background: #0c1b28;
+            color: white;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #aeb8bb;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .benefit-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                gap: 13px;
+                justify-content: center;
+            }
+
+            .benefit-container,
+            .job-container,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+            <a href="/home.html">Home</a>
+            <a href="/about us.html">About Us</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/gallery.html">Gallery</a>
+            <a href="/news.html">News</a>
+            <a href="/careers.html" class="active">Careers</a>
+            <a href="/testimonals.html">Testimonials</a>
+            <a href="/contact.html">Contact Us</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div>
+
+            <small>CAREERS AT SA INFRA</small>
+
+            <h1>Build Your Future With Us</h1>
+
+            <p>
+                Join a team that values creativity, quality
+                and commitment. Grow your career while helping
+                create spaces for tomorrow.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <span class="heading">GROW WITH SA INFRA</span>
+
+        <h2>Be Part of Our Journey</h2>
+
+        <p>
+            At SA Infra, we believe that people are the foundation
+            of every successful project. We value teamwork,
+            dedication and fresh ideas. Explore opportunities
+            to develop your skills and contribute to meaningful
+            real estate and construction projects.
+        </p>
+
+    </section>
+
+
+    <!-- WHY WORK WITH US -->
+
+    <section class="benefits">
+
+        <div class="section-title">
+
+            <span class="heading">LIFE AT SA INFRA</span>
+
+            <h2>Why Work With Us?</h2>
+
+        </div>
+
+        <div class="benefit-container">
+
+            <div class="benefit-card">
+
+                <div class="icon">📈</div>
+
+                <h3>Career Growth</h3>
+
+                <p>
+                    Develop professional skills and gain
+                    opportunities to grow your career.
+                </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="icon">🤝</div>
+
+                <h3>Teamwork</h3>
+
+                <p>
+                    Work together, share ideas and contribute
+                    to successful projects.
+                </p>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="icon">💡</div>
+
+                <h3>Innovation</h3>
+
+                <p>
+                    Bring new ideas and creative solutions
+                    to real estate and construction.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOB OPENINGS -->
+
+    <section class="jobs">
+
+        <div class="section-title">
+
+            <span class="heading">EXPLORE OPPORTUNITIES</span>
+
+            <h2>Career Opportunities</h2>
+
+        </div>
+
+        <div class="job-container">
+
+            <!-- JOB 1 -->
+
+            <div class="job-card">
+
+                <span class="job-category">ENGINEERING</span>
+
+                <h3>Civil Site Engineer</h3>
+
+                <p>
+                    Support site planning, construction activities,
+                    quality checks and coordination with project teams.
+                </p>
+
+                <div class="job-details">
+                    <span>Full Time</span>
+                    <span>Construction</span>
+                </div>
+
+                <a href="#application" class="apply-btn"
+                   data-position="Civil Site Engineer">
+                    Apply Now →
+                </a>
+
+            </div>
+
+
+            <!-- JOB 2 -->
+
+            <div class="job-card">
+
+                <span class="job-category">MANAGEMENT</span>
+
+                <h3>Project Manager</h3>
+
+                <p>
+                    Coordinate project schedules, resources,
+                    team activities and project progress.
+                </p>
+
+                <div class="job-details">
+                    <span>Full Time</span>
+                    <span>Project Management</span>
+                </div>
+
+                <a href="#application" class="apply-btn"
+                   data-position="Project Manager">
+                    Apply Now →
+                </a>
+
+            </div>
+
+
+            <!-- JOB 3 -->
+
+            <div class="job-card">
+
+                <span class="job-category">DESIGN</span>
+
+                <h3>Architect / Designer</h3>
+
+                <p>
+                    Contribute to architectural concepts,
+                    space planning and creative building designs.
+                </p>
+
+                <div class="job-details">
+                    <span>Full Time</span>
+                    <span>Design</span>
+                </div>
+
+                <a href="#application" class="apply-btn"
+                   data-position="Architect / Designer">
+                    Apply Now →
+                </a>
+
+            </div>
+
+
+            <!-- JOB 4 -->
+
+            <div class="job-card">
+
+                <span class="job-category">SALES</span>
+
+                <h3>Sales & Marketing Executive</h3>
+
+                <p>
+                    Support customer relationships, marketing
+                    activities and real estate business development.
+                </p>
+
+                <div class="job-details">
+                    <span>Full Time</span>
+                    <span>Sales & Marketing</span>
+                </div>
+
+                <a href="#application" class="apply-btn"
+                   data-position="Sales & Marketing Executive">
+                    Apply Now →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPLICATION FORM -->
+
+    <section class="application" id="application">
+
+        <div class="section-title">
+
+            <span class="heading">JOIN OUR TEAM</span>
+
+            <h2>Apply For a Position</h2>
+
+        </div>
+
+        <div class="form-container">
+
+            <h3>Candidate Information</h3>
+
+            <form id="careerForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name *</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Mobile Number *</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="position">Select Position *</label>
+
+                        <select id="position" name="position" required>
+
+                            <option value="">Choose Position</option>
+
+                            <option value="Civil Site Engineer">
+                                Civil Site Engineer
+                            </option>
+
+                            <option value="Project Manager">
+                                Project Manager
+                            </option>
+
+                            <option value="Architect / Designer">
+                                Architect / Designer
+                            </option>
+
+                            <option value="Sales & Marketing Executive">
+                                Sales & Marketing Executive
+                            </option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="experience">
+                            Work Experience
+                        </label>
+
+                        <select id="experience" name="experience">
+
+                            <option value="">Select Experience</option>
+
+                            <option>Fresher</option>
+
+                            <option>Less than 1 year</option>
+
+                            <option>1 - 3 Years</option>
+
+                            <option>3 - 5 Years</option>
+
+                            <option>Above 5 Years</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="resume">Upload Resume (PDF/DOC) *</label>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf,.doc,.docx"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="message">Why do you want to join SA Infra?</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Write a few words about yourself..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Application →
+                </button>
+
+                <div id="formMessage" role="status"></div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT CTA -->
+
+    <section class="cta">
+
+        <h2>Let's Build Something Great Together</h2>
+
+        <p>
+            Have questions about career opportunities?
+            Connect with the SA Infra team.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SA INFRA</h2>
+
+        <p>Real Estate | Construction | Development</p>
+
+        <p>© 2026 SA Infra. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SELECT JOB POSITION
+
+        document.querySelectorAll(".apply-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const position = button.dataset.position;
+
+                document.getElementById("position").value = position;
+
+            });
+
+        });
+
+
+        // CAREER FORM
+
+        const careerForm = document.getElementById("careerForm");
+
+        careerForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const file = document.getElementById("resume").files[0];
+
+            const message = document.getElementById("formMessage");
+
+            if (!file) {
+                alert("Please upload your resume.");
+                return;
+            }
+
+            const allowedTypes = [
+                "application/pdf",
+                "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please upload a PDF or Word document.");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Resume size must be below 5 MB.");
+                return;
+            }
+
+            message.style.display = "block";
+
+            message.textContent =
+                "Your form has been validated successfully. " +
+                "This demo does not send or store applications yet. " +
+                "Connect a backend or email service to receive applications.";
+
+        });
+
+    </script>
+
+</body>
+</html>

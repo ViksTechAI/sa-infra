@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Infra | Gallery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+            background: #fff;
+        }
+
+        /* NAVIGATION */
+        header {
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b49a65;
+        }
+
+        .contact-btn {
+            background: #142a40;
+            color: #fff !important;
+            padding: 12px 18px;
+        }
+
+        /* GALLERY HERO */
+        .gallery-hero {
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    rgba(10, 25, 40, .78),
+                    rgba(10, 25, 40, .65)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-hero .eyebrow {
+            color: #d1b477;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .gallery-hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 58px);
+            margin: 18px 0;
+        }
+
+        .gallery-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #e7e7e7;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* GALLERY CONTENT */
+        .gallery-section {
+            padding: 75px 8%;
+            background: #f7f6f2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title span {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title h2 {
+            color: #142a40;
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-top: 10px;
+        }
+
+        /* FILTER BUTTONS */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 38px;
+        }
+
+        .filter-btn {
+            border: 1px solid #d7d2c7;
+            background: #fff;
+            color: #263746;
+            padding: 11px 19px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #142a40;
+            border-color: #142a40;
+            color: #fff;
+        }
+
+        /* GALLERY GRID */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-info {
+            padding: 19px 20px 22px;
+        }
+
+        .gallery-info span {
+            color: #a18450;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .gallery-info h3 {
+            color: #142a40;
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-top: 8px;
+        }
+
+        .gallery-info p {
+            color: #737d84;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #a18450;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .gallery-card.hide {
+            display: none;
+        }
+
+        /* IMAGE PREVIEW */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(5, 15, 25, .92);
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: min(100%, 1050px);
+            max-height: 85vh;
+            object-fit: contain;
+            border: 4px solid #fff;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            border: 0;
+            background: none;
+            color: #fff;
+            font-size: 38px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c1b28;
+            color: #fff;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            margin-top: 12px;
+            color: #aeb8bb;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 13px;
+            }
+
+            .gallery-section {
+                padding: 55px 6%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 240px;
+            }
+
+            .section-title h2 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+            <a href="/home.html">Home</a>
+            <a href="/about us.html">About Us</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/gallery.html" class="active">Gallery</a>
+            <a href="/news.html">News</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/testimonals.html">Testimonials</a>
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/contact.html" class="contact-btn">Contact Us</a>
+        </nav>
+
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="gallery-hero">
+
+        <div>
+            <span class="eyebrow">SA INFRA PROJECTS</span>
+
+            <h1>Our Gallery</h1>
+
+            <p>
+                Explore our residential, commercial and construction work.
+                Every project reflects our commitment to quality,
+                thoughtful design and lasting value.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+
+        <div class="section-title">
+
+            <span>OUR WORK IN PICTURES</span>
+
+            <h2>Spaces. Designs. Progress.</h2>
+
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Projects
+            </button>
+
+            <button class="filter-btn" data-filter="residential">
+                Residential
+            </button>
+
+            <button class="filter-btn" data-filter="commercial">
+                Commercial
+            </button>
+
+            <button class="filter-btn" data-filter="interior">
+                Interiors
+            </button>
+
+            <button class="filter-btn" data-filter="construction">
+                Construction
+            </button>
+
+        </div>
+
+        <!-- GALLERY IMAGES -->
+        <div class="gallery-grid">
+
+            <!-- PROJECT 1 -->
+            <article class="gallery-card" data-category="residential">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern luxury residential home"
+                >
+
+                <div class="gallery-info">
+
+                    <span>RESIDENTIAL</span>
+
+                    <h3>SA Luxury Residency</h3>
+
+                    <p>
+                        Modern architecture with thoughtfully
+                        planned living spaces.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="gallery-card" data-category="commercial">
+
+                <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern commercial building"
+                >
+
+                <div class="gallery-info">
+
+                    <span>COMMERCIAL</span>
+
+                    <h3>SA Business Park</h3>
+
+                    <p>
+                        Contemporary commercial spaces designed
+                        for business.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="gallery-card" data-category="interior">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern home interior"
+                >
+
+                <div class="gallery-info">
+
+                    <span>INTERIORS</span>
+
+                    <h3>Modern Living Room</h3>
+
+                    <p>
+                        Comfortable interiors with clean
+                        and elegant finishes.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 4 -->
+            <article class="gallery-card" data-category="residential">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Contemporary residential house"
+                >
+
+                <div class="gallery-info">
+
+                    <span>RESIDENTIAL</span>
+
+                    <h3>Green Valley Homes</h3>
+
+                    <p>
+                        A welcoming residential concept
+                        connected to nature.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 5 -->
+            <article class="gallery-card" data-category="construction">
+
+                <img
+                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85"
+                    alt="Building construction work"
+                >
+
+                <div class="gallery-info">
+
+                    <span>CONSTRUCTION</span>
+
+                    <h3>On-Site Development</h3>
+
+                    <p>
+                        Careful execution and attention
+                        to construction quality.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 6 -->
+            <article class="gallery-card" data-category="interior">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Premium interior design"
+                >
+
+                <div class="gallery-info">
+
+                    <span>INTERIORS</span>
+
+                    <h3>Premium Interior Design</h3>
+
+                    <p>
+                        Practical layouts paired with timeless
+                        design details.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 7 -->
+            <article class="gallery-card" data-category="commercial">
+
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern commercial office interior"
+                >
+
+                <div class="gallery-info">
+
+                    <span>COMMERCIAL</span>
+
+                    <h3>Professional Workspaces</h3>
+
+                    <p>
+                        Flexible spaces planned for productive
+                        work environments.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+            <!-- PROJECT 8 -->
+            <article class="gallery-card" data-category="construction">
+
+                <img
+                    src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85"
+                    alt="Construction project progress"
+                >
+
+                <div class="gallery-info">
+
+                    <span>CONSTRUCTION</span>
+
+                    <h3>Project Development</h3>
+
+                    <p>
+                        A look at the work and progress
+                        behind each project.
+                    </p>
+
+                    <button class="view-btn">View Image →</button>
+
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- IMAGE PREVIEW MODAL -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image preview"
+    >
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close image preview"
+        >
+            &times;
+        </button>
+
+        <img
+            id="lightboxImage"
+            src=""
+            alt="Expanded gallery image"
+        >
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>SA INFRA</h2>
+
+        <p>Real Estate | Construction | Development</p>
+
+        <p>© 2026 SA Infra. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // FILTER GALLERY BY CATEGORY
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const galleryCards =
+            document.querySelectorAll(".gallery-card");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const selectedCategory = button.dataset.filter;
+
+                // Remove active class from all buttons
+
+                filterButtons.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                // Activate selected button
+
+                button.classList.add("active");
+
+                // Show or hide gallery cards
+
+                galleryCards.forEach(card => {
+
+                    const cardCategory = card.dataset.category;
+
+                    const shouldShow =
+                        selectedCategory === "all" ||
+                        selectedCategory === cardCategory;
+
+                    card.classList.toggle("hide", !shouldShow);
+
+                });
+
+            });
+
+        });
+
+
+        // OPEN IMAGE PREVIEW
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const lightboxImage =
+            document.getElementById("lightboxImage");
+
+        const closeLightbox =
+            document.getElementById("closeLightbox");
+
+
+        document.querySelectorAll(".gallery-card").forEach(card => {
+
+            card.querySelector(".view-btn")
+                .addEventListener("click", () => {
+
+                    const image = card.querySelector("img");
+
+                    lightboxImage.src = image.src;
+
+                    lightboxImage.alt = image.alt;
+
+                    lightbox.classList.add("show");
+
+                });
+
+        });
+
+
+        // CLOSE IMAGE PREVIEW
+
+        function closePreview() {
+
+            lightbox.classList.remove("show");
+
+            lightboxImage.src = "";
+
+        }
+
+
+        closeLightbox.addEventListener("click", closePreview);
+
+
+        // CLOSE WHEN CLICKING OUTSIDE IMAGE
+
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+                closePreview();
+            }
+
+        });
+
+
+        // CLOSE USING ESCAPE KEY
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closePreview();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

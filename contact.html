@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ site.seo_description or 'Contact SA Infra for residential and commercial real estate enquiries.' }}">
+
+    <title>{{ site.seo_title or 'SA Infra | Contact Us' }}</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            color: #263746;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b49a65;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            background: linear-gradient(
+                rgba(10,25,40,0.85),
+                rgba(10,25,40,0.85)
+            ),
+            url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 75px 20px;
+            color: white;
+        }
+
+        .page-heading h1 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 span {
+            color: #d1b477;
+        }
+
+        .page-heading p {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 0.85fr 1.5fr;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+        }
+
+        /* LEFT SIDE */
+
+        .left-side {
+            background: #142a40;
+            color: white;
+            padding: 50px 35px;
+        }
+
+        .left-side h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .left-side > p {
+            color: #c5ced4;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .details {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .details i {
+            color: #d1b477;
+            font-size: 21px;
+            margin-top: 5px;
+            width: 25px;
+        }
+
+        .topic {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .text-one,
+        .text-two {
+            color: #c5ced4;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .text-one a,
+        .text-two a {
+            color: #c5ced4;
+            text-decoration: none;
+        }
+
+        .text-one a:hover,
+        .text-two a:hover {
+            color: #d1b477;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 16px;
+            background: #1f8a5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .whatsapp-btn:hover {
+            background: #176b46;
+        }
+
+        /* HONEYPOT */
+
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        /* RIGHT SIDE */
+
+        .right-side {
+            padding: 50px 45px;
+        }
+
+        .topic-text {
+            color: #142a40;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .right-side > p {
+            color: #7b858d;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* SUCCESS & ERROR BANNERS */
+
+        .success-msg {
+            background: #e6f4ea;
+            color: #1e4620;
+            border: 1px solid #b7dfbf;
+            padding: 12px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .error-msg {
+            background: #fdecea;
+            color: #8b1d18;
+            border: 1px solid #f5c2c0;
+            padding: 12px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            display: block;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d9dfe3;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .input-box input {
+            height: 50px;
+        }
+
+        .input-box textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            border-color: #b49a65;
+            box-shadow: 0 0 0 3px rgba(180,154,101,0.12);
+        }
+
+        /* BUTTON */
+
+        .button input {
+            width: 100%;
+            height: 52px;
+            background: #142a40;
+            border: none;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .button input:hover {
+            background: #b49a65;
+        }
+
+        /* MAP SECTION */
+
+        .map-wrapper {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+            background: white;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 380px;
+            border: 0;
+            display: block;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0c1b28;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #b7c0c5;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .left-side,
+            .right-side {
+                padding: 35px 25px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .page-heading h1 {
+                font-size: 34px;
+            }
+
+            .topic-text {
+                font-size: 27px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">
+        <span>SA</span> INFRA
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/projects">Projects</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/news">News</a>
+        <a href="/testimonials">Testimonials</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/admin/login">Admin Login</a>
+    </nav>
+</header>
+
+<!-- PAGE HEADING -->
+
+<section class="page-heading">
+    <h1>Contact <span>Us</span></h1>
+    <p>We would love to hear from you. Let's build something meaningful together.</p>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<div class="container">
+    <div class="content">
+        <!-- LEFT SIDE CONTACT INFORMATION -->
+        <div class="left-side">
+            <h2>Get in Touch</h2>
+            <p>
+                Have questions about our projects or services?
+                Contact our team. We are happy to help you.
+            </p>
+
+            <div class="details">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <div class="topic">Address</div>
+                    <div class="text-one">Ichalkaranji, Maharashtra</div>
+                    <div class="text-two">India</div>
+                </div>
+            </div>
+
+            <div class="details">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <div class="topic">Phone</div>
+                    <div class="text-one"><a href="tel:+917083343265">+91 7083343265</a></div>
+                    <div class="text-two"><a href="tel:+917038343265">+91 7038343265</a></div>
+                </div>
+            </div>
+
+            <div class="details">
+                <i class="fas fa-user-tie"></i>
+                <div>
+                    <div class="topic">Developer &amp; Designer</div>
+                    <div class="text-one">Vikas Anil Bandgar</div>
+                    <div class="text-two">Sakib Bhaldar</div>
+                </div>
+            </div>
+
+            <div class="details">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <div class="topic">Email</div>
+                    <div class="text-one"><a href="mailto:bandgarvikas806@gmail.com">bandgarvikas806@gmail.com</a></div>
+                    <div class="text-two"><a href="mailto:bandgarvikas606@gmail.com">bandgarvikas606@gmail.com</a></div>
+                </div>
+            </div>
+
+            {% if site.whatsapp_number %}
+                <a class="whatsapp-btn" href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT SIDE CONTACT FORM -->
+        <div class="right-side">
+            <div class="topic-text">Send us a message</div>
+            <p>
+                If you have any questions or enquiries related to
+                SA Infra, please fill out the form below.
+                Our team will get back to you.
+            </p>
+
+            {% if success %}
+                <div class="success-msg">{{ success }}</div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <form action="/contact" method="POST">
+                <div class="hp-field" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="input-box">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number">
+                </div>
+
+                <div class="input-box">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <div class="button">
+                    <input type="submit" value="Send Message →">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- GOOGLE MAP -->
+
+<div class="container" style="margin-top: -30px;">
+    <div class="map-wrapper">
+        <iframe
+            title="SA Infra Location"
+            src="https://www.google.com/maps?q=Ichalkaranji,+Maharashtra,+India&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>SA INFRA</h2>
+    <p>Real Estate | Construction | Development</p>
+    <p>© 2026 SA Infra. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SA Infra | About Us</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+            background: white;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b49a65;
+        }
+
+        .contact-btn {
+            background: #142a40;
+            color: white !important;
+            padding: 12px 20px;
+        }
+
+        /* HERO SECTION */
+
+        .about-hero {
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(10, 25, 40, 0.80),
+                    rgba(10, 25, 40, 0.65)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero-content small {
+            color: #d1b477;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+            margin: 20px 0;
+        }
+
+        .hero-content p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #eeeeee;
+        }
+
+        /* COMMON HEADING */
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* COMPANY INTRODUCTION */
+
+        .company {
+            padding: 90px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .company-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .company-content h2 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            color: #142a40;
+            margin: 15px 0 20px;
+            line-height: 1.3;
+        }
+
+        .company-content p {
+            color: #737d84;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* MISSION AND VISION */
+
+        .mission-vision {
+            background: #f6f5f1;
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 40px;
+            margin-top: 12px;
+        }
+
+        .mv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px;
+            border-bottom: 4px solid #b49a65;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .mv-card .number {
+            color: #b49a65;
+            font-size: 35px;
+            font-family: Georgia, serif;
+        }
+
+        .mv-card h3 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 27px;
+            margin: 15px 0;
+        }
+
+        .mv-card p {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CORE VALUES */
+
+        .values {
+            padding: 85px 8%;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #e9e6df;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px #00000010;
+        }
+
+        .value-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .value-card h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #142a40;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: #737d84;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* WHY CHOOSE US */
+
+        .why-us {
+            padding: 85px 8%;
+            background: #142a40;
+            color: white;
+        }
+
+        .why-us .section-title h2 {
+            color: white;
+        }
+
+        .why-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .why-item {
+            padding: 25px;
+            border: 1px solid #ffffff25;
+        }
+
+        .why-item h3 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #d1b477;
+            margin-bottom: 12px;
+        }
+
+        .why-item p {
+            color: #d5dce0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CTA SECTION */
+
+        .cta {
+            background: #f6f5f1;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            color: #142a40;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #737d84;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #b49a65;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #142a40;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0c1b28;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #aeb8bb;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .company {
+                grid-template-columns: 1fr;
+            }
+
+            .values-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .company-content h2 {
+                font-size: 32px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .mv-container,
+            .values-container,
+            .why-container {
+                grid-template-columns: 1fr;
+            }
+
+            .company-image img {
+                height: 280px;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+
+            <a href="/home.html">Home</a>
+
+            <a href="/about us.html" class="active">About Us</a>
+
+            <a href="/projects.html">Projects</a>
+
+            <a href="/gallery.html">Gallery</a>
+
+            <a href="/news.html">News</a>
+
+            <a href="/careers.html">Careers</a>
+
+            <a href="/testimonals.html">Testimonials</a>
+
+            <a href="/contact.html" class="contact-btn">Contact Us</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="about-hero">
+
+        <div class="hero-content">
+
+            <small>GET TO KNOW SA INFRA</small>
+
+            <h1>About Our Company</h1>
+
+            <p>
+                Building trust through quality, innovation
+                and thoughtful development. We create spaces
+                designed for better living and lasting value.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPANY INTRODUCTION -->
+
+    <section class="company">
+
+        <div class="company-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                alt="Modern architectural project"
+            >
+
+        </div>
+
+
+        <div class="company-content">
+
+            <span class="heading">WELCOME TO SA INFRA</span>
+
+            <h2>
+                Creating Places to Move Life Forward.
+            </h2>
+
+            <p>
+                SA Infra is committed to delivering quality
+                real estate and construction solutions.
+                We believe every successful project begins
+                with thoughtful planning and a clear vision.
+            </p>
+
+            <p>
+                Through reliable execution, attention to detail
+                and customer-focused development, we aim to
+                create spaces that provide comfort, functionality
+                and lasting value.
+            </p>
+
+            <p>
+                From residential developments to commercial
+                spaces, our focus remains on quality,
+                trust and meaningful relationships.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+
+    <section class="mission-vision">
+
+        <div class="section-title">
+
+            <span class="heading">WHAT DRIVES US</span>
+
+            <h2>Our Mission & Vision</h2>
+
+        </div>
+
+
+        <div class="mv-container">
+
+            <div class="mv-card">
+
+                <div class="number">01</div>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To deliver quality real estate and
+                    construction solutions through thoughtful
+                    planning, reliable execution and customer-focused
+                    development. We strive to create spaces that
+                    meet people's needs and provide lasting value.
+                </p>
+
+            </div>
+
+
+            <div class="mv-card">
+
+                <div class="number">02</div>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To build a trusted name in real estate
+                    and construction by creating meaningful
+                    developments, maintaining high standards
+                    and contributing to better living and
+                    working environments.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CORE VALUES -->
+
+    <section class="values">
+
+        <div class="section-title">
+
+            <span class="heading">OUR FOUNDATION</span>
+
+            <h2>Our Core Values</h2>
+
+        </div>
+
+
+        <div class="values-container">
+
+            <div class="value-card">
+
+                <div class="value-icon">🏆</div>
+
+                <h3>Quality</h3>
+
+                <p>
+                    We focus on quality in planning,
+                    design and construction to create
+                    spaces built for lasting value.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">🤝</div>
+
+                <h3>Trust</h3>
+
+                <p>
+                    We believe in honest communication,
+                    transparency and building strong
+                    customer relationships.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">💡</div>
+
+                <h3>Innovation</h3>
+
+                <p>
+                    We embrace thoughtful ideas and
+                    practical solutions to improve
+                    spaces and experiences.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">🎯</div>
+
+                <h3>Commitment</h3>
+
+                <p>
+                    We value responsibility, careful
+                    planning and consistent attention
+                    to every project.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">🌱</div>
+
+                <h3>Sustainability</h3>
+
+                <p>
+                    We appreciate responsible development
+                    and designs that consider their
+                    surroundings.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">⭐</div>
+
+                <h3>Customer Focus</h3>
+
+                <p>
+                    We aim to understand customer needs
+                    and create spaces shaped around
+                    their expectations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="why-us">
+
+        <div class="section-title">
+
+            <span class="heading">THE SA INFRA DIFFERENCE</span>
+
+            <h2>Why Choose SA Infra?</h2>
+
+        </div>
+
+
+        <div class="why-container">
+
+            <div class="why-item">
+
+                <h3>01. Thoughtful Planning</h3>
+
+                <p>
+                    Every project starts with careful planning
+                    and attention to design, functionality
+                    and customer requirements.
+                </p>
+
+            </div>
+
+
+            <div class="why-item">
+
+                <h3>02. Quality Approach</h3>
+
+                <p>
+                    We emphasize quality-oriented processes
+                    throughout planning and development.
+                </p>
+
+            </div>
+
+
+            <div class="why-item">
+
+                <h3>03. Customer Relationships</h3>
+
+                <p>
+                    Understanding customer expectations
+                    and maintaining clear communication
+                    are important to our approach.
+                </p>
+
+            </div>
+
+
+            <div class="why-item">
+
+                <h3>04. Lasting Value</h3>
+
+                <p>
+                    We aim to develop residential and
+                    commercial spaces that offer practical
+                    benefits and lasting value.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT CTA -->
+
+    <section class="cta">
+
+        <h2>Let's Build Something Together</h2>
+
+        <p>
+            Have a vision for your next project?
+            Connect with SA Infra and let's discuss your ideas.
+        </p>
+
+        <a href="contact.html" class="btn">
+            Contact Us →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SA INFRA</h2>
+
+        <p>
+            Real Estate | Construction | Development
+        </p>
+
+        <p>
+            © 2026 SA Infra. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

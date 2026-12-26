@@ -1,0 +1,28 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+Backend/__pycache__/
+*.py[cod]
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded files (review public assets separately)
+uploads/
+
+# Customer information
+enquiries.csv
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE settings
+.vscode/
+.idea/

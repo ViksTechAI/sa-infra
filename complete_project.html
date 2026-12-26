@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Infra | {{ project.title if project else 'Project Details' }}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+            background: #f6f5f1;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b49a65;
+        }
+
+        .contact-btn {
+            background: #142a40;
+            color: white !important;
+            padding: 12px 20px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(10, 25, 40, 0.88),
+                    rgba(10, 25, 40, 0.45)
+                ),
+                url("{% if project and project.image_filename %}/uploads/{{ project.image_filename }}{% else %}https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85{% endif %}");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            color: white;
+        }
+
+        .hero-content small {
+            color: #d1b477;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: 52px;
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #eeeeee;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            margin-right: 12px;
+            margin-top: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .gold-btn {
+            background: #b49a65;
+            color: white;
+        }
+
+        .outline-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        /* PROJECT DETAIL SECTIONS */
+
+        .detail-wrapper {
+            max-width: 1150px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px #00000010;
+            border-radius: 6px;
+        }
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .detail-card h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            color: #142a40;
+            margin: 10px 0 18px;
+        }
+
+        .detail-card p {
+            color: #55626d;
+            line-height: 1.8;
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .project-image {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .project-video {
+            width: 100%;
+            max-height: 520px;
+            border-radius: 6px;
+            background: #000;
+        }
+
+        .floorplan-frame {
+            width: 100%;
+            height: 550px;
+            border: 1px solid #d9dfe3;
+            border-radius: 6px;
+        }
+
+        .floorplan-img {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #d9dfe3;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            background: #142a40;
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d5dce0;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0c1b28;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #aeb8bb;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .detail-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header>
+    <div class="logo">
+        <span>SA</span> INFRA
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/projects">Projects</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/news">News</a>
+        <a href="/careers">Careers</a>
+        <a href="/testimonials">Testimonials</a>
+        <a href="/contact" class="contact-btn">Contact Us</a>
+    </nav>
+</header>
+
+{% if project %}
+
+<!-- PROJECT HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <small>{{ project.status }} PROJECT</small>
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.location }}</p>
+
+        <div class="buttons">
+            <a href="/contact" class="btn gold-btn">Enquire About This Project →</a>
+            {% if project.brochure_filename %}
+                <a href="/uploads/{{ project.brochure_filename }}" target="_blank" class="btn outline-btn">
+                    Download Brochure (PDF)
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<div class="detail-wrapper">
+
+    <!-- OVERVIEW & MAIN IMAGE -->
+    <div class="detail-card">
+        <span class="heading">Overview</span>
+        <h2>About {{ project.title }}</h2>
+        {% if project.image_filename %}
+            <img src="/uploads/{{ project.image_filename }}" alt="{{ project.title }}" class="project-image" style="margin-bottom: 22px;">
+        {% endif %}
+        <p>{{ project.description or 'Project details coming soon.' }}</p>
+    </div>
+
+    <!-- AMENITIES & SPECIFICATIONS -->
+    <div class="two-col">
+        <div class="detail-card">
+            <span class="heading">Lifestyle</span>
+            <h2>Amenities</h2>
+            <p>{{ project.amenities or 'Amenities will be updated soon.' }}</p>
+        </div>
+
+        <div class="detail-card">
+            <span class="heading">Quality</span>
+            <h2>Specifications</h2>
+            <p>{{ project.specifications or 'Specifications will be updated soon.' }}</p>
+        </div>
+    </div>
+
+    <!-- PROJECT VIDEO -->
+    {% if project.video_filename %}
+    <div class="detail-card">
+        <span class="heading">Walkthrough</span>
+        <h2>Project Video</h2>
+        <video controls class="project-video">
+            <source src="/uploads/{{ project.video_filename }}">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    {% endif %}
+
+    <!-- FLOOR PLAN -->
+    {% if project.floorplan_filename %}
+    <div class="detail-card">
+        <span class="heading">Layout</span>
+        <h2>Floor Plan</h2>
+        {% if project.floorplan_filename.lower().endswith('.pdf') %}
+            <iframe src="/uploads/{{ project.floorplan_filename }}" class="floorplan-frame"></iframe>
+            <div class="buttons">
+                <a href="/uploads/{{ project.floorplan_filename }}" target="_blank" class="btn gold-btn">
+                    Download Floor Plan (PDF) →
+                </a>
+            </div>
+        {% else %}
+            <img src="/uploads/{{ project.floorplan_filename }}" alt="{{ project.title }} Floor Plan" class="floorplan-img">
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<!-- FALLBACK IF NO PROJECT SELECTED -->
+
+<div class="detail-wrapper">
+    <div class="detail-card" style="text-align: center; padding: 80px 30px;">
+        <span class="heading">SA INFRA</span>
+        <h2>No Project Selected</h2>
+        <p>Please choose a project from our portfolio to view its full details, video, and floor plan.</p>
+        <div class="buttons">
+            <a href="/projects" class="btn gold-btn">Browse Projects →</a>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+<!-- CONTACT CTA -->
+
+<section class="cta">
+    <h2>Have a Project in Mind?</h2>
+    <p>Let's discuss your ideas and build something meaningful together.</p>
+    <a href="/contact" class="btn gold-btn">Start a Conversation →</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>SA INFRA</h2>
+    <p>Real Estate | Construction | Development</p>
+    <p>© 2026 SA Infra. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

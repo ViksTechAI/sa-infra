@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Infra | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #243746;
+        }
+
+        /* NAVBAR */
+        header {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            letter-spacing: 3px;
+            color: #142a40;
+        }
+
+        .logo span {
+            color: #b49a65;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263746;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b49a65;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg,
+                rgba(10,25,40,.85),
+                rgba(10,25,40,.25)),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero small {
+            color: #d1b477;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: #d1b477;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            color: #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #b49a65;
+            color: white;
+            padding: 14px 23px;
+            margin-top: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #142a40;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .heading {
+            color: #b49a65;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #737d84;
+            line-height: 1.9;
+        }
+
+        /* PROJECTS */
+        .projects {
+            padding: 75px 8%;
+            background: #f6f5f1;
+            text-align: center;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .project-card {
+            background: white;
+            text-align: left;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 22px;
+        }
+
+        .project-info h3 {
+            font-family: Georgia, serif;
+            color: #142a40;
+            margin: 12px 0;
+        }
+
+        .project-info p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #737d84;
+        }
+
+        .project-info a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #a18450;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 65px 20px;
+            text-align: center;
+            background: #142a40;
+            color: white;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta p {
+            color: #d5dce0;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #0c1b28;
+            color: white;
+        }
+
+        footer p {
+            color: #aeb8bb;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 900px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .project-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+
+        <div class="logo">
+            <span>SA</span> INFRA
+        </div>
+
+        <nav>
+            <a href="/home.html">Home</a>
+            <a href="/about us.html">About Us</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/gallery.html">Gallery</a>
+            <a href="/news.html">News</a>
+            <a href="/careers.html">Careers</a>
+            <a href="/testimonals.html">Testimonials</a>
+            <a href="/contact.html">Contact Us</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <small>BUILDING TRUST. CREATING LANDMARKS.</small>
+
+            <h1>
+                Spaces that inspire.
+                <span>Foundations that last.</span>
+            </h1>
+
+            <p>
+                Thoughtfully planned real estate and construction
+                solutions shaped around quality, trust and lasting value.
+            </p>
+
+            <a href="/projects" class="btn">
+                Explore Projects →
+            </a>
+
+            <a href="contact.html" class="btn">
+                Contact Us →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+
+        <span class="heading">WELCOME TO SA INFRA</span>
+
+        <h2>Creating Places to Move Life Forward.</h2>
+
+        <p>
+            SA Infra is committed to delivering quality real estate
+            and construction solutions. Through thoughtful planning,
+            reliable execution and customer-focused development,
+            we create spaces that provide lasting value.
+        </p>
+
+        <a href="about.html" class="btn">
+            Discover Our Company →
+        </a>
+
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="projects">
+
+        <span class="heading">OUR PORTFOLIO</span>
+
+        <h2>Featured Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                alt="Luxury residence">
+
+                <div class="project-info">
+
+                    <span class="heading">RESIDENTIAL</span>
+
+                    <h3>SA Luxury Residency</h3>
+
+                    <p>Modern living spaces with elegant architecture.</p>
+
+                    <a href="/project/sa-luxury-residency">
+                        View Project →
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+                alt="Commercial building">
+
+                <div class="project-info">
+
+                    <span class="heading">COMMERCIAL</span>
+
+                    <h3>SA Business Park</h3>
+
+                    <p>Modern commercial spaces designed for growth.</p>
+
+                    <a href="/project">
+                        View Project →
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"
+                alt="Modern home">
+
+                <div class="project-info">
+
+                    <span class="heading">RESIDENTIAL</span>
+
+                    <h3>Green Valley</h3>
+
+                    <p>Beautiful homes connected to their surroundings.</p>
+
+                    <a href="/project">
+                        View Project →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <a href="gallery.html" class="btn">
+            Explore Gallery →
+        </a>
+
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="cta">
+
+        <h2>Have a Project in Mind?</h2>
+
+        <p>Let's discuss your ideas and build something meaningful together.</p>
+
+        <a href="contact.html" class="btn">
+            Start a Conversation →
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2 style="color:white;">SA INFRA</h2>
+
+        <p>Real Estate | Construction | Development</p>
+
+        <p>© 2026 SA Infra. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

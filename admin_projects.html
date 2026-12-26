@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Infra | Manage Projects</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f5f7; color: #263746; }
+
+        header {
+            background: #142a40;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo { font-family: Georgia, serif; font-size: 22px; letter-spacing: 2px; }
+        .logo span { color: #d1b477; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-links a:hover { background: #b49a65; }
+        .nav-links a.logout { background: #a93226; }
+
+        .container { max-width: 1250px; margin: 35px auto; padding: 0 20px; }
+        h1, h2 { font-family: Georgia, serif; color: #142a40; margin-bottom: 18px; }
+
+        .flash-list { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .flash { padding: 12px 16px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+        .flash.success { background: #e6f4ea; color: #1e4620; border: 1px solid #b7dfbf; }
+        .flash.error { background: #fdecea; color: #8b1d18; border: 1px solid #f5c2c0; }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: bold; color: #142a40; }
+        .hint { font-size: 12px; color: #6c7a86; }
+        input, select, textarea {
+            padding: 10px 12px;
+            border: 1px solid #cfd6dc;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        textarea { resize: vertical; min-height: 75px; }
+        .btn-save {
+            background: #142a40;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-save:hover { background: #b49a65; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 900px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e6eaee; font-size: 14px; vertical-align: middle; }
+        th { background: #142a40; color: white; font-size: 12px; text-transform: uppercase; }
+        .thumb { width: 70px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e8eef4;
+            color: #142a40;
+        }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .btn-edit {
+            background: #b49a65;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-edit:hover { background: #9a814f; }
+        .btn-delete {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-delete:hover { background: #962d22; }
+        .btn-cancel {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        .link-pdf { color: #1e7e34; font-weight: bold; text-decoration: none; font-size: 12px; display: inline-block; margin-right: 6px; }
+        .media-links { display: flex; flex-direction: column; gap: 4px; }
+        .edit-row { display: none; background: #f8f9fb; }
+        .edit-box { padding: 18px 8px; }
+        .edit-box h3 { font-family: Georgia, serif; color: #142a40; margin-bottom: 14px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><span>SA</span> INFRA — Admin</div>
+    <div class="nav-links">
+        <a href="{{ url_for('admin_enquiries') }}">Enquiries</a>
+        <a href="{{ url_for('admin_projects') }}">Projects</a>
+        <a href="{{ url_for('admin_cms') }}">CMS &amp; SEO</a>
+        <a href="{{ url_for('home') }}">View Site</a>
+        <a href="{{ url_for('admin_logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Manage Projects</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-list">
+                {% for category, msg in messages %}
+                    <div class="flash {{ category }}">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>Add New Project</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="add-title">Project Title *</label>
+                    <input id="add-title" type="text" name="title" required placeholder="e.g. SA Heights">
+                </div>
+                <div class="form-group">
+                    <label for="add-status">Status *</label>
+                    <select id="add-status" name="status" required>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Ongoing" selected>Ongoing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="add-location">Location *</label>
+                    <input id="add-location" type="text" name="location" required placeholder="e.g. Ichalkaranji, Maharashtra">
+                </div>
+                <div class="form-group">
+                    <label for="add-image">Project Image (PNG, JPG, WEBP)</label>
+                    <input id="add-image" type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+                </div>
+                <div class="form-group">
+                    <label for="add-brochure">Brochure (PDF)</label>
+                    <input id="add-brochure" type="file" name="brochure" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="add-video">Project Video (MP4, WebM, MOV)</label>
+                    <input id="add-video" type="file" name="video" accept="video/mp4,video/webm,video/quicktime">
+                    <span class="hint">Max total upload size: 50 MB</span>
+                </div>
+                <div class="form-group">
+                    <label for="add-floorplan">Floor Plan (Image or PDF)</label>
+                    <input id="add-floorplan" type="file" name="floorplan" accept=".png,.jpg,.jpeg,.webp,.pdf">
+                </div>
+                <div class="form-group full">
+                    <label for="add-description">Description</label>
+                    <textarea id="add-description" name="description" placeholder="Brief overview of the project..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="add-amenities">Amenities</label>
+                    <textarea id="add-amenities" name="amenities" placeholder="e.g. Parking, Clubhouse, 24/7 Security"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="add-specifications">Specifications</label>
+                    <textarea id="add-specifications" name="specifications" placeholder="e.g. 2 & 3 BHK, Earthquake-resistant RCC"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-save">+ Save Project</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>All Projects ({{ projects|length }})</h2>
+        <div class="table-wrap">
+            {% if projects %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Files</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in projects %}
+                    <tr>
+                        <td>
+                            {% if p["image_filename"] %}
+                                <img src="{{ url_for('uploaded_file', filename=p['image_filename']) }}" class="thumb" alt="{{ p['title'] }}">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong>{{ p["title"] }}</strong><br>
+                            <a href="{{ url_for('project_details', project_id=p['id']) }}" target="_blank" style="font-size: 12px; color: #b49a65; text-decoration: none;">View Page →</a>
+                        </td>
+                        <td><span class="badge">{{ p["status"] }}</span></td>
+                        <td>{{ p["location"] }}</td>
+                        <td>
+                            <div class="media-links">
+                                {% if p["brochure_filename"] %}
+                                    <a href="{{ url_for('uploaded_file', filename=p['brochure_filename']) }}" target="_blank" class="link-pdf">Brochure PDF</a>
+                                {% endif %}
+                                {% if p["video_filename"] %}
+                                    <a href="{{ url_for('uploaded_file', filename=p['video_filename']) }}" target="_blank" class="link-pdf">Video</a>
+                                {% endif %}
+                                {% if p["floorplan_filename"] %}
+                                    <a href="{{ url_for('uploaded_file', filename=p['floorplan_filename']) }}" target="_blank" class="link-pdf">Floor Plan</a>
+                                {% endif %}
+                                {% if not p["brochure_filename"] and not p["video_filename"] and not p["floorplan_filename"] %}
+                                    -
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <button type="button" class="btn-edit" data-id="{{ p['id'] }}">Edit</button>
+                                <form method="POST" action="{{ url_for('delete_project', project_id=p['id']) }}" onsubmit="return confirm('Delete this project?');">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- INLINE EDIT FORM -->
+                    <tr id="edit-row-{{ p['id'] }}" class="edit-row">
+                        <td colspan="6">
+                            <div class="edit-box">
+                                <h3>Edit Project: {{ p["title"] }}</h3>
+                                <form method="POST" action="{{ url_for('edit_project', project_id=p['id']) }}" enctype="multipart/form-data">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="edit-title-{{ p['id'] }}">Project Title *</label>
+                                            <input id="edit-title-{{ p['id'] }}" type="text" name="title" required value="{{ p['title'] }}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-status-{{ p['id'] }}">Status *</label>
+                                            <select id="edit-status-{{ p['id'] }}" name="status" required>
+                                                <option value="Upcoming" {% if p['status'] == 'Upcoming' %}selected{% endif %}>Upcoming</option>
+                                                <option value="Ongoing" {% if p['status'] == 'Ongoing' %}selected{% endif %}>Ongoing</option>
+                                                <option value="Completed" {% if p['status'] == 'Completed' %}selected{% endif %}>Completed</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-location-{{ p['id'] }}">Location *</label>
+                                            <input id="edit-location-{{ p['id'] }}" type="text" name="location" required value="{{ p['location'] }}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-image-{{ p['id'] }}">Replace Image (optional)</label>
+                                            <input id="edit-image-{{ p['id'] }}" type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-brochure-{{ p['id'] }}">Replace Brochure PDF (optional)</label>
+                                            <input id="edit-brochure-{{ p['id'] }}" type="file" name="brochure" accept=".pdf">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-video-{{ p['id'] }}">Replace Video (optional)</label>
+                                            <input id="edit-video-{{ p['id'] }}" type="file" name="video" accept="video/mp4,video/webm,video/quicktime">
+                                            <span class="hint">Max total upload size: 50 MB</span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-floorplan-{{ p['id'] }}">Replace Floor Plan (optional)</label>
+                                            <input id="edit-floorplan-{{ p['id'] }}" type="file" name="floorplan" accept=".png,.jpg,.jpeg,.webp,.pdf">
+                                        </div>
+                                        <div class="form-group full">
+                                            <label for="edit-desc-{{ p['id'] }}">Description</label>
+                                            <textarea id="edit-desc-{{ p['id'] }}" name="description">{{ p['description'] or '' }}</textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-amenities-{{ p['id'] }}">Amenities</label>
+                                            <textarea id="edit-amenities-{{ p['id'] }}" name="amenities">{{ p['amenities'] or '' }}</textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-specs-{{ p['id'] }}">Specifications</label>
+                                            <textarea id="edit-specs-{{ p['id'] }}" name="specifications">{{ p['specifications'] or '' }}</textarea>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn-save">Save Changes</button>
+                                    <button type="button" class="btn-cancel" data-id="{{ p['id'] }}">Cancel</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: #7b858d;">No projects added yet. Use the form above to add your first project.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.btn-edit').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        const targetRow = document.getElementById('edit-row-' + id);
+        const shouldOpen = targetRow && targetRow.style.display !== 'table-row';
+        document.querySelectorAll('.edit-row').forEach(function(row) {
+            row.style.display = 'none';
+        });
+        if (targetRow && shouldOpen) {
+            targetRow.style.display = 'table-row';
+        }
+    });
+});
+
+document.querySelectorAll('.btn-cancel').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        const row = document.getElementById('edit-row-' + id);
+        if (row) {
+            row.style.display = 'none';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

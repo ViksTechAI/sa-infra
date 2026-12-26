@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Infra | CMS & SEO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f5f7; color: #263746; }
+
+        header {
+            background: #142a40;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo { font-family: Georgia, serif; font-size: 22px; letter-spacing: 2px; }
+        .logo span { color: #d1b477; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-links a:hover { background: #b49a65; }
+        .nav-links a.logout { background: #a93226; }
+
+        .container { max-width: 1200px; margin: 35px auto; padding: 0 20px; }
+        h1, h2 { font-family: Georgia, serif; color: #142a40; margin-bottom: 18px; }
+
+        .flash-list { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .flash { padding: 12px 16px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+        .flash.success { background: #e6f4ea; color: #1e4620; border: 1px solid #b7dfbf; }
+        .flash.error { background: #fdecea; color: #8b1d18; border: 1px solid #f5c2c0; }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: bold; color: #142a40; }
+        .hint { font-size: 12px; color: #6c7a86; }
+        input, textarea {
+            padding: 10px 12px;
+            border: 1px solid #cfd6dc;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        textarea { resize: vertical; min-height: 75px; }
+
+        .btn-save {
+            background: #142a40;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-save:hover { background: #b49a65; }
+
+        .btn-delete {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-delete:hover { background: #962d22; }
+
+        .table-wrap { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e6eaee; font-size: 14px; }
+        th { background: #142a40; color: white; font-size: 12px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><span>SA</span> INFRA — Admin</div>
+    <div class="nav-links">
+        <a href="{{ url_for('admin_enquiries') }}">Enquiries</a>
+        <a href="{{ url_for('admin_projects') }}">Projects</a>
+        <a href="{{ url_for('admin_cms') }}">CMS &amp; SEO</a>
+        <a href="{{ url_for('home') }}">View Site</a>
+        <a href="{{ url_for('admin_logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <h1>CMS &amp; SEO Settings</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-list">
+                {% for category, msg in messages %}
+                    <div class="flash {{ category }}">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- HERO BANNER, SEO & NOTIFICATIONS -->
+    <div class="card">
+        <h2>Hero Banner, SEO &amp; Notifications</h2>
+        <form method="POST">
+            <input type="hidden" name="action" value="settings">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="hero-tagline">Hero Tagline</label>
+                    <input id="hero-tagline" type="text" name="hero_tagline" maxlength="140" value="{{ settings['hero_tagline'] if settings else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="hero-title">Hero Title</label>
+                    <input id="hero-title" type="text" name="hero_title" maxlength="160" value="{{ settings['hero_title'] if settings else '' }}">
+                </div>
+                <div class="form-group full">
+                    <label for="hero-subtitle">Hero Subtitle</label>
+                    <textarea id="hero-subtitle" name="hero_subtitle" maxlength="320">{{ settings['hero_subtitle'] if settings else '' }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="seo-title">SEO Meta Title</label>
+                    <input id="seo-title" type="text" name="seo_title" maxlength="70" value="{{ settings['seo_title'] if settings else '' }}">
+                    <span class="hint">Recommended: up to 60-70 characters</span>
+                </div>
+                <div class="form-group">
+                    <label for="notify-email">Notification Email</label>
+                    <input id="notify-email" type="email" name="notify_email" value="{{ settings['notify_email'] if settings else '' }}" placeholder="admin@sainfra.com">
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp-number">WhatsApp Number (with country code)</label>
+                    <input id="whatsapp-number" type="text" name="whatsapp_number" value="{{ settings['whatsapp_number'] if settings else '' }}" placeholder="917083343265">
+                    <span class="hint">Digits only; non-digits are stripped on save</span>
+                </div>
+                <div class="form-group full">
+                    <label for="seo-description">SEO Meta Description</label>
+                    <textarea id="seo-description" name="seo_description" maxlength="165">{{ settings['seo_description'] if settings else '' }}</textarea>
+                    <span class="hint">Recommended: up to 160 characters</span>
+                </div>
+            </div>
+            <button type="submit" class="btn-save">Save Settings</button>
+        </form>
+    </div>
+
+    <!-- NEWS MANAGEMENT -->
+    <div class="card">
+        <h2>News Posts ({{ news_list|length }})</h2>
+        <form method="POST">
+            <input type="hidden" name="action" value="add_news">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="news-title">Headline *</label>
+                    <input id="news-title" type="text" name="news_title" required placeholder="e.g. Phase 2 Launch Announced">
+                </div>
+                <div class="form-group full">
+                    <label for="news-summary">Summary *</label>
+                    <textarea id="news-summary" name="news_summary" required placeholder="Short update for the News page..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-save">+ Add News Post</button>
+        </form>
+
+        <div class="table-wrap">
+            {% if news_list %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Headline</th>
+                        <th>Summary</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in news_list %}
+                    <tr>
+                        <td>{{ item['published_at'] }}</td>
+                        <td><strong>{{ item['title'] }}</strong></td>
+                        <td>{{ item['summary'] }}</td>
+                        <td>
+                            <form method="POST" onsubmit="return confirm('Delete this news post?');">
+                                <input type="hidden" name="action" value="delete_news">
+                                <input type="hidden" name="id" value="{{ item['id'] }}">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: #7b858d;">No news posts added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS MANAGEMENT -->
+    <div class="card">
+        <h2>Testimonials ({{ testimonials_list|length }})</h2>
+        <form method="POST">
+            <input type="hidden" name="action" value="add_testimonial">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="client-name">Client Name *</label>
+                    <input id="client-name" type="text" name="client_name" required placeholder="e.g. Rahul Deshmukh">
+                </div>
+                <div class="form-group">
+                    <label for="role-or-project">Project / Role</label>
+                    <input id="role-or-project" type="text" name="role_or_project" placeholder="e.g. Buyer, SA Luxury Residency">
+                </div>
+                <div class="form-group full">
+                    <label for="quote">Quote *</label>
+                    <textarea id="quote" name="quote" required placeholder="Client feedback..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-save">+ Add Testimonial</button>
+        </form>
+
+        <div class="table-wrap">
+            {% if testimonials_list %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Project / Role</th>
+                        <th>Quote</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in testimonials_list %}
+                    <tr>
+                        <td><strong>{{ t['client_name'] }}</strong></td>
+                        <td>{{ t['role_or_project'] or '-' }}</td>
+                        <td>{{ t['quote'] }}</td>
+                        <td>
+                            <form method="POST" onsubmit="return confirm('Delete this testimonial?');">
+                                <input type="hidden" name="action" value="delete_testimonial">
+                                <input type="hidden" name="id" value="{{ t['id'] }}">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: #7b858d;">No testimonials added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

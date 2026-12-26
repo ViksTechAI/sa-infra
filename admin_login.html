@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SA Infra | Admin Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #101E2D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 630px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background: #fff;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.3);
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel {
+            position: relative;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(9,25,41,.65),
+                    rgba(9,25,41,.92)
+                ),
+                url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1300&q=85");
+
+            background-position: center;
+            background-size: cover;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 4px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo span {
+            color: #D6B66F;
+        }
+
+        .brand-line {
+            width: 55px;
+            height: 3px;
+            background: #D6B66F;
+            margin-top: 20px;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-content small {
+            color: #D6B66F;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .left-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4vw, 53px);
+            line-height: 1.2;
+            margin: 22px 0;
+        }
+
+        .left-content p {
+            color: #D7DFE7;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 370px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #C3CCD5;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            padding: 60px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .admin-label {
+            display: inline-block;
+            align-self: flex-start;
+            background: #F7F1E5;
+            color: #9B7A40;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .right-panel h2 {
+            font-family: 'Playfair Display', serif;
+            color: #142A40;
+            font-size: 37px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #89929B;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #263746;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 52px;
+            padding: 0 15px;
+            border: 1px solid #DDE2E7;
+            border-radius: 7px;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .input-box input:focus {
+            border-color: #B49A65;
+            box-shadow: 0 0 0 3px rgba(180,154,101,.12);
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #A18450;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ERROR MESSAGE */
+
+        .error-message {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #FFF0EE;
+            color: #B42318;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .error-message:empty {
+            display: none;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 53px;
+            background: #142A40;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .3s;
+        }
+
+        .login-btn:hover {
+            background: #B49A65;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(180,154,101,.2);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* BACK HOME */
+
+        .back-home {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .back-home a {
+            color: #A18450;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-home a:hover {
+            color: #142A40;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #A0A8AF;
+            font-size: 10px;
+            margin-top: 38px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 850px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .login-wrapper {
+                max-width: 500px;
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                min-height: 260px;
+                padding: 30px;
+            }
+
+            .left-content h1 {
+                font-size: 35px;
+                margin: 15px 0;
+            }
+
+            .left-content p {
+                font-size: 12px;
+            }
+
+            .brand-footer {
+                margin-top: 25px;
+            }
+
+            .right-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .right-panel {
+                padding: 35px 22px;
+            }
+
+            .right-panel h2 {
+                font-size: 31px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MAIN LOGIN CONTAINER -->
+
+    <div class="login-wrapper">
+
+        <!-- LEFT BRANDING PANEL -->
+
+        <section class="left-panel">
+
+            <div>
+                <div class="logo">
+                    <span>SA</span> INFRA
+                </div>
+
+                <div class="brand-line"></div>
+            </div>
+
+            <div class="left-content">
+
+                <small>ADMINISTRATION PORTAL</small>
+
+                <h1>
+                    Building Trust.<br>
+                    Managing Excellence.
+                </h1>
+
+                <p>
+                    Welcome to the SA Infra administration
+                    workspace. Manage your projects,
+                    customer enquiries and business information
+                    from one central place.
+                </p>
+
+            </div>
+
+            <div class="brand-footer">
+                REAL ESTATE | CONSTRUCTION | DEVELOPMENT
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <section class="right-panel">
+
+            <div class="admin-label">
+                <span>✦</span> ADMIN ACCESS
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+                Sign in to access your SA Infra
+                administration dashboard.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+
+            <form action="{{ url_for('admin_login') }}"
+                  method="POST">
+
+                <!-- FLASK ERROR -->
+
+                <div class="error-message" role="alert">
+                   {% if error %}
+    <p style="color: red; font-size: 14px; margin-bottom: 10px;">{{ error }}</p>
+{% endif %}
+                </div>
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        ADMIN USERNAME
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your admin username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        PASSWORD
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword">
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit" class="login-btn">
+                    LOGIN TO DASHBOARD →
+                </button>
+
+            </form>
+
+
+            <!-- HOME LINK -->
+
+            <div class="back-home">
+
+                <a href="/">
+                    ← Back to SA Infra Website
+                </a>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 SA Infra. All Rights Reserved.
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const password =
+            document.getElementById("password");
+
+        const toggle =
+            document.getElementById("togglePassword");
+
+        toggle.addEventListener("click", function() {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                toggle.textContent = "HIDE";
+
+            } else {
+
+                password.type = "password";
+                toggle.textContent = "SHOW";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
